@@ -37,18 +37,24 @@ haversine
 
 $$
 \begin{aligned}
-\text{hav}(\theta) &= \sin^2\left(\frac{\theta}{2}\right) = \frac{1 - \cos(\theta)}{2} \\
-a &= \text{hav}(\Delta\varphi) + \cos(\varphi_1)\cos(\varphi_2)\text{hav}(\Delta\lambda) \\
-d &= 2r \arcsin\left(\min\left(1, \sqrt{a}\right)\right) = r \text{hav}^{-1}(a)
+\text{hav}(\theta) &= \sin^2\left(\frac{\theta}{2}\right) = \frac{1-\cos(\theta)}{2} \\
+dlat &= (lat_2-lat_1)\cdot\frac{\pi}{180} \\
+dlon &= (lon_2-lon_1)\cdot\frac{\pi}{180} \\
+a &= \sin^2\left(\frac{dlat}{2}\right) + \cos\left(lat_1\cdot\frac{\pi}{180}\right)\cos\left(lat_2\cdot\frac{\pi}{180}\right)\sin^2\left(\frac{dlon}{2}\right) \\
+d &= 2r\cdot\text{atan2}\left(\sqrt{a},\sqrt{1-a}\right)
 \end{aligned}
 $$
 
-$d$ - odlgeglosc miedzy dwoma punktami na powierzchni sfery
+`d` - odlgeglosc miedzy dwoma punktami na powierzchni sfery
 
-$r$ - promien sfery (dla ziemi srednio $r \approx 6371\text{ km}$)
+`r` - promien sfery (dla ziemi srednio `r≈6371000 m`)
 
-$\varphi_1, \varphi_2$ - szerokosc geograficzna punktu 1 oraz punktu 2 (w radianach)
+`lat1, lat2` - szerokosc geograficzna punktu 1 oraz punktu 2 (w stopniach)
 
-$\Delta\varphi = \varphi_2 - \varphi_1$ - rozncia szerokosci geograficznych (w radianach)
+`lon1, lon2` - dlugosc geograficzna punktu 1 oraz punktu 2 (w stopniach)
 
-$\Delta\lambda = \lambda_2 - \lambda_1$ - rozncia dlugsoci geograficznych (w radianach)
+`dlat` - rozncia szerokosci geograficznych (w radianach)
+
+`dlon` - rozncia dlugsoci geograficznych (w radianach)
+
+`a` - wartosc posrednia wykorzystywana do obliczenia odleglosci
